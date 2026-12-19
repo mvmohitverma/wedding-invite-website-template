@@ -1,0 +1,26 @@
+node_modules/
+dist/
+.output/
+.wrangler/
+.tanstack/
+.DS_Store
+.dev.vars
+.env
+.env.*
+!.env.example
+wrangler.jsonc
+*.csv
+*.sqlite
+
+# large renders and source media
+renders/
+*.mp4
+*.mov
+*.psd
+*.blend
+
+# optional models whose licences do not allow redistribution (see README)
+public/assets/cast/man-kurta*.glb
+public/assets/cast/saree-woman.glb
+public/assets/cast/anim-*.json
+public/assets/rig-*/groom-seated*.glb

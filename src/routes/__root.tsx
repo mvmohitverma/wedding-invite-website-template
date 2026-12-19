@@ -1,0 +1,14 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Outlet, Link, createRootRouteWithContext, HeadContent, Scripts } from '@tanstack/react-router';
+import type { ReactNode } from 'react';
+import cssUrl from '../styles.css?url';
+import { WEDDING, COUPLE, summary } from '@/wedding.config';
+const SITE_URL=WEDDING.siteUrl;
+const meta={og_title:`${COUPLE} | ${WEDDING.hashtag}`,og_description:summary(),og_image_url:WEDDING.art.socialPreview,theme_color:'#F4EBDC'};
+export const Route=createRootRouteWithContext<{queryClient:QueryClient}>()({
+ head:()=>({meta:[{charSet:'utf-8'},{name:'viewport',content:'width=device-width, initial-scale=1, viewport-fit=cover'},{title:meta.og_title},{name:'description',content:meta.og_description},{name:'robots',content:'noindex, nofollow'},{name:'theme-color',content:meta.theme_color},{name:'apple-mobile-web-app-capable',content:'yes'},{name:'mobile-web-app-capable',content:'yes'},{name:'apple-mobile-web-app-status-bar-style',content:'black-translucent'},{name:'apple-mobile-web-app-title',content:COUPLE},{property:'og:title',content:meta.og_title},{property:'og:description',content:meta.og_description},{property:'og:type',content:'website'},{property:'og:url',content:SITE_URL},{property:'og:image',content:new URL(meta.og_image_url,SITE_URL).href},{name:'twitter:card',content:'summary_large_image'},{name:'twitter:image',content:new URL(meta.og_image_url,SITE_URL).href}],links:[{rel:'stylesheet',href:cssUrl},{rel:'author',href:'/credits.txt'},...[['models','rath-v2'],['models','mare'],['models','lamp'],...(WEDDING.models.groom?[['rig','groom-seated']]:[]),['rig','driver-seated']].flatMap(([k,n])=>[{rel:'preload',as:'fetch',type:'model/gltf-binary',crossOrigin:'anonymous' as const,media:'(max-width: 759px)',href:'/assets/'+(k==='rig'?'rig-lite':'models-lite')+'/'+n+'-mobile.glb'},{rel:'preload',as:'fetch',type:'model/gltf-binary',crossOrigin:'anonymous' as const,media:'(min-width: 760px)',href:'/assets/'+(k==='rig'?'rig-v5':'models-fast-v4')+'/'+n+'-mobile.glb'}]),{rel:'preload',as:'image',href:'/assets/placeholder/poster.svg',fetchPriority:'high'} as any,{rel:'icon',href:'/favicon.ico'},{rel:'apple-touch-icon',href:'/apple-touch-icon.png'},{rel:'manifest',href:'/site.webmanifest'}]}),
+ shellComponent:({children}:{children:ReactNode})=><html lang="en"><head><HeadContent/></head><body>{children}<Scripts/></body></html>,
+ component:()=>{const {queryClient}=Route.useRouteContext();return <QueryClientProvider client={queryClient}><Outlet/></QueryClientProvider>},
+ notFoundComponent:()=> <div className="error-page"><h1>Page not found</h1><Link to="/">Return to invitation</Link></div>,
+ errorComponent:({reset}:{reset:()=>void})=><div className="error-page"><h1>The invitation could not load</h1><button onClick={reset}>Try again</button><Link to="/">Return to invitation</Link></div>
+});

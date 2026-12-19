@@ -1,0 +1,19 @@
+/* One continuous parchment interior, not separate section background plates. */
+.wedding-site{background:var(--paper)}
+.palace-interior{position:relative;background-color:var(--paper);background-image:url('/assets/parchment.webp');background-repeat:repeat;background-size:360px 360px;isolation:isolate}
+.palace-interior::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('/assets/paper.webp') center bottom/100% auto no-repeat;mask-image:linear-gradient(transparent,transparent 80%,#fff 96%)}
+.palace-interior .paper-section,.palace-interior .blessing-section{background:transparent}
+.wedding-film .scroll-scrub__stage::after{content:'';position:absolute;z-index:4;inset:0;pointer-events:none;background:linear-gradient(to bottom,transparent 48%,color-mix(in srgb,var(--paper) 12%,transparent) 63%,color-mix(in srgb,var(--paper) 64%,transparent) 84%,var(--paper) 100%);opacity:clamp(0,calc((var(--ss-progress) - .74)*4.5),1)}
+.blessing-section .blessing-image{display:none}
+.wedding-site:has([data-video-failed="true"]) .blessing-image{display:block}
+.palace-interior .blessing-section{padding-top:5px;padding-bottom:75px}
+.blessing-copy{padding-top:15px}
+.invitation-nav{background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(12px);border-top:0;border-bottom:1px solid color-mix(in srgb,var(--gold) 20%,transparent)}
+.invitation-section{padding-top:110px;padding-bottom:110px}
+.celebrations-section{padding-top:65px;padding-bottom:85px}
+.venue-section{padding-top:60px;padding-bottom:50px}
+.venue-art{mask-image:linear-gradient(to bottom,transparent,#fff 9%,#fff 84%,transparent);border-radius:42% 0 0 0}
+.ceremony-art{mask-image:linear-gradient(to bottom,#fff 80%,transparent 100%);border-bottom:0}
+.closing-section{padding-top:60px}
+@media(max-width:860px){.palace-interior::after{background-size:auto 600px}.wedding-film .scroll-scrub__stage::after{background:linear-gradient(to bottom,transparent 58%,color-mix(in srgb,var(--paper) 25%,transparent) 76%,var(--paper) 100%)}.invitation-section{padding-top:75px;padding-bottom:85px}.celebrations-section{padding-top:40px;padding-bottom:65px}.venue-section{padding-top:30px;padding-bottom:0}.venue-art{border-radius:38% 0 0 0}.closing-section{padding-top:55px}}
+@media(prefers-reduced-motion:reduce){.blessing-section .blessing-image{display:block;mask-image:linear-gradient(#fff 82%,transparent)}.wedding-film .scroll-scrub__stage::after{display:none}.palace-interior .blessing-section{padding-top:0}.blessing-copy{padding-top:25px}}

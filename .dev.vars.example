@@ -1,0 +1,2 @@
+# Copy to .dev.vars for local use. Choose your own access code (at least 8 characters).
+WEDDING_ADMIN_KEY=

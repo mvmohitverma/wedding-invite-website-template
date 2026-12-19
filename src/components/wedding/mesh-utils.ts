@@ -1,0 +1,2 @@
+import * as THREE from 'three';
+export function bakeStaticGeometry(mesh:THREE.Mesh){const geometry=mesh.geometry.clone();for(const name of ['position','normal']){const old=geometry.getAttribute(name);if(!old)continue;const values=new Float32Array(old.count*3);for(let i=0;i<old.count;i++){values[i*3]=old.getX(i);values[i*3+1]=old.getY(i);values[i*3+2]=old.getZ(i)}geometry.setAttribute(name,new THREE.BufferAttribute(values,3))}geometry.applyMatrix4(mesh.matrixWorld);return geometry}

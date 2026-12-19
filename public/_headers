@@ -1,0 +1,5 @@
+# Models, textures and audio are versioned by folder (models-fast-v4, rig-v5, models-lite...), so browsers and the CDN can keep them for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/*.glb
+  Cache-Control: public, max-age=31536000, immutable

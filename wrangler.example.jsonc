@@ -1,0 +1,10 @@
+{
+  "name": "wedding-invite",
+  "main": "dist/server/server.js",
+  "compatibility_date": "2026-10-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {"directory": "dist/client", "binding": "ASSETS", "run_worker_first": ["/api/*", "/guest-dashboard"]},
+  "d1_databases": [{"binding": "DB", "database_name": "wedding-rsvp", "database_id": "YOUR_D1_DATABASE_ID", "migrations_dir": "migrations"}],
+  // optional: a Google Apps Script web app that copies each RSVP into a sheet (deploy/google-sheets-apps-script.gs)
+  "vars": {"SHEETS_URL": ""}
+}
